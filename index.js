@@ -30,16 +30,11 @@ const PORT = process.env.PORT || 7777;
 // Middleware
 
 
-const allowedOrigins = [
-  "http://localhost:5173",
-   "https://www.ramozpaiwand.com",
-  "https://ramozpaiwand.com",
-  "https://moneyservices-f.vercel.app",
-];
+
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: "*",
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Selected-Branch"],
