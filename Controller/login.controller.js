@@ -23,13 +23,6 @@ export const login = async (req, res) => {
       email: normalizedEmail,
     });
 
-console.log("========== MANAGER LOGIN DEBUG ==========");
-console.log("EMAIL:", normalizedEmail);
-console.log("USER FOUND:", !!user);
-console.log("ROLE:", user?.role);
-console.log("ACTIVE:", user?.isActive);
-console.log("==========================================");
-
     if (!user) {
       console.log("RESULT: USER NOT FOUND");
       return res.status(401).json({
@@ -72,7 +65,8 @@ if (user.role !== "customer" && user.isActive === false) {
     res.cookie("authToken", token, {
       httpOnly: true,
       secure: true,
-      sameSite: "lax",
+      // sameSite: "lax",
+      sameSite: "none",
       maxAge: 4 * 60 * 60 * 1000,
       path: "/",
     });
@@ -126,7 +120,8 @@ export const logout = (req, res) => {
 res.clearCookie("authToken", {
   httpOnly: true,
   secure: true,
-  sameSite: "lax",
+  // sameSite: "lax",
+  sameSite: "none",
   path: "/",
 });
 
